@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Analytics Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1ff;
+            color: #29243b;
+        }
+
+        .header {
+            background: #382268;
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .header h1 {
+            margin: 10px 0 20px;
+            font-size: 34px;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 27px auto;
+            padding: 0 20px;
+        }
+
+        /* Dashboard summary cards */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card,
+        .section {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(48, 29, 83, 0.10);
+        }
+
+        .card {
+            padding: 28px 26px;
+            min-height: 160px;
+        }
+
+        .card h3 {
+            color: #5d5870;
+            font-size: 16px;
+            margin: 12px 0 18px;
+        }
+
+        .number {
+            font-size: 31px;
+            font-weight: bold;
+            color: #542ba0;
+        }
+
+        .high {
+            color: #dc3545;
+        }
+
+        .medium {
+            color: #b7790b;
+        }
+
+        .low {
+            color: #27865d;
+        }
+
+        /* Clickable Low Risk card */
+        .risk-card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            height: 100%;
+        }
+
+        .risk-card-link .card {
+            height: 100%;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .risk-card-link:hover .card {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(48, 29, 83, 0.18);
+        }
+
+        .risk-card-link p {
+            line-height: 1.5;
+        }
+
+        /* Sections appear below the summary cards */
+        .section {
+            width: 100%;
+            padding: 25px;
+            margin-top: 23px;
+        }
+
+        .section h2 {
+            font-size: 25px;
+            margin: 10px 0 18px;
+        }
+
+        .section p {
+            line-height: 1.6;
+        }
+
+        .risk-high {
+            color: #d83d4d;
+        }
+
+        .risk-medium {
+            color: #b7790b;
+        }
+
+        .risk-low {
+            color: #27865d;
+        }
+
+        /* Recent Risk Alerts table */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .table-container table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #eee7fb;
+            color: #302747;
+            text-align: left;
+            padding: 14px;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #e3e0e8;
+            overflow-wrap: anywhere;
+        }
+
+        tr:hover td {
+            background: #faf8ff;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        /* Dashboard buttons */
+        .buttons {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .buttons a {
+            display: inline-block;
+            background: #5729a6;
+            color: white;
+            padding: 13px 20px;
+            margin: 5px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .buttons a:hover {
+            background: #3c1b78;
+        }
+
+        /* Responsive layout */
+        @media (max-width: 1000px) {
+            .summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .container {
+                padding: 0 12px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Student Performance Analytics</h1>
+        <p>Academic Performance and Early Risk Detection System</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Five summary cards -->
+        <div class="summary">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <div class="number">{{ total_students }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Average Final Marks</h3>
+                <div class="number">
+                    {% if average_marks is not none %}
+                        {{ average_marks }}%
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </div>
+            </div>
+
+            
+<a href="{{ url_for('risk_students', risk_status='High Risk') }}"
+   class="risk-card-link">
+    <div class="card">
+        <h3>High-Risk Students</h3>
+        <div class="number high">{{ high_risk }}</div>
+        <p>Click to view students</p>
+    </div>
+</a>
+
+
+            
+<a href="{{ url_for('risk_students', risk_status='Medium Risk') }}"
+   class="risk-card-link">
+    <div class="card">
+        <h3>Medium-Risk Students</h3>
+        <div class="number medium">{{ medium_risk }}</div>
+        <p>Click to view students</p>
+    </div>
+</a>
+
+
+            <a href="{{ url_for('risk_students', risk_status='Low Risk') }}"
+               class="risk-card-link">
+                <div class="card">
+                    <h3>Low-Risk Students</h3>
+                    <div class="number low">{{ low_risk }}</div>
+                    <p>Click to view students</p>
+                </div>
+            </a>
+
+        </div>
+        <!-- Summary grid ends here -->
+
+        <!-- Risk Analysis appears below all five cards -->
+        <div class="section">
+            <h2>Risk Analysis</h2>
+
+            <p>Risk counts are based on recorded student prediction results.</p>
+
+            <p class="risk-high">
+                High Risk: {{ high_risk }} students
+            </p>
+
+            <p class="risk-medium">
+                Medium Risk: {{ medium_risk }} students
+            </p>
+
+            <p class="risk-low">
+                Low Risk: {{ low_risk }} students
+            </p>
+        </div>
+
+        <!-- Recent Risk Alerts appears below Risk Analysis -->
+        <div class="section">
+            <h2>Recent Risk Alerts</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Risk Status</th>
+                            <th>Predicted Marks</th>
+                            <th>Attendance</th>
+                            <th>Notification</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for alert in alerts %}
+                        <tr>
+                            <td>{{ alert["student_id"] }}</td>
+                            <td>{{ alert["risk_status"] }}</td>
+                            <td>{{ "%.2f"|format(alert["predicted_marks"]) }}%</td>
+                            <td>{{ "%.1f"|format(alert["attendance"]) }}%</td>
+                            <td>{{ alert["message"] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="empty">
+                                No student predictions recorded yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Buttons at the bottom -->
+        <div class="buttons">
+            <a href="/prediction">Predict Performance</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

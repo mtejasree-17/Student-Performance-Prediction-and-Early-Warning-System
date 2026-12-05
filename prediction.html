@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Prediction</title>
+</head>
+<body>
+
+    <h1>Student Performance Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Attendance (%):</label>
+        <input type="number" name="attendance" min="0" max="100" required>
+        <br><br>
+
+        <label>Internal 1 Marks (/30):</label>
+        <input type="number" name="internal1" min="0" max="30" required>
+        <br><br>
+
+        <label>Internal 2 Marks (/30):</label>
+        <input type="number" name="internal2" min="0" max="30" required>
+        <br><br>
+
+        <label>Assignment Marks:</label>
+        <input type="number" name="assignment" min="0" max="100" required>
+        <br><br>
+
+        <label>Previous Marks:</label>
+        <input type="number" name="previous_marks" min="0" max="100" required>
+        <br><br>
+
+        <input type="submit" value="Predict Performance">
+
+    </form>
+
+</body>
+</html>

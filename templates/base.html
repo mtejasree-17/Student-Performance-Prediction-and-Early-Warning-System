@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Student Performance System{% endblock %}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f4fa;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background-color: #111a31;
+            color: white;
+            padding: 20px 15px;
+            transition: 0.3s;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+        }
+
+        .brand-icon {
+            background: #6559e8;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 22px;
+        }
+
+        .brand h3 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .brand small {
+            color: #aeb9d2;
+            font-size: 10px;
+        }
+
+        .menu-title {
+            color: #8491ad;
+            font-size: 12px;
+            padding: 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px 12px;
+            margin-bottom: 7px;
+            color: #c5cee0;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #29345f;
+            color: white;
+        }
+
+        .sidebar .logout {
+            color: #ff8585;
+            margin-top: 25px;
+        }
+
+        /* Main Area */
+        .main {
+            margin-left: 260px;
+            transition: 0.3s;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation */
+        .topbar {
+            height: 75px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .menu-button {
+            border: none;
+            background: #6559e8;
+            color: white;
+            font-size: 22px;
+            padding: 8px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .profile {
+            background: #6559e8;
+            color: white;
+            padding: 11px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* Page Content */
+        .content {
+            padding: 30px;
+        }
+
+        /* Collapsed Sidebar */
+        body.sidebar-closed .sidebar {
+            left: -260px;
+        }
+
+        body.sidebar-closed .main {
+            margin-left: 0;
+        }
+
+        /* Mobile Design */
+        @media screen and (max-width: 768px) {
+            .sidebar {
+                left: -260px;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            body.mobile-sidebar-open .sidebar {
+                left: 0;
+            }
+
+            .content {
+                padding: 18px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+
+            <div>
+                <h3>Student Performance</h3>
+                <small>EARLY WARNING SYSTEM</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <!-- Home -->
+        <a href="{{ url_for('portal_home') }}">
+            ⌂ Home
+        </a>
+
+        {% if session.get('role') in ['mentor', 'faculty'] %}
+
+            <a href="{{ url_for('dashboard') }}">
+                ▦ Dashboard
+            </a>
+
+            <a href="{{ url_for('prediction_page') }}">
+                ◈ Predict Performance
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+                ▥ Analytics Dashboard
+            </a>
+
+        {% elif session.get('role') == 'student' %}
+
+            <a href="{{ url_for('dashboard') }}">
+                ▦ My Dashboard
+            </a>
+
+        {% endif %}
+
+        <!-- Logout -->
+        <a href="{{ url_for('logout') }}" class="logout">
+            ⇥ Logout
+        </a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="topbar">
+
+            <button class="menu-button" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <div class="profile">
+                {{ session.get('username', 'U')[0]|upper }}
+            </div>
+
+        </div>
+
+        <div class="content">
+
+            {% block content %}{% endblock %}
+
+        </div>
+
+    </div>
+
+    <script>
+        function toggleSidebar() {
+
+            if (window.innerWidth <= 768) {
+                document.body.classList.toggle("mobile-sidebar-open");
+            } else {
+                document.body.classList.toggle("sidebar-closed");
+            }
+
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

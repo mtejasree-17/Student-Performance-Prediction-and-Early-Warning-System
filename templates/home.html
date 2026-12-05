@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - Student Performance System{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .welcome-card {
+        background: linear-gradient(120deg, #263b80, #6559e8);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+    }
+
+    .welcome-card h1 {
+        font-size: 30px;
+    }
+
+    .welcome-card p {
+        line-height: 1.7;
+    }
+
+    .home-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        margin-top: 20px;
+    }
+
+    .home-card h3 {
+        color: #263b80;
+    }
+
+    .home-card p {
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+    .home-btn {
+        display: inline-block;
+        background: #6559e8;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 10px;
+    }
+
+    .home-btn:hover {
+        background: #263b80;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+{% if role == "student" %}
+
+    <!-- Student Home Page -->
+
+    <div class="welcome-card">
+
+        <h1>Welcome, {{ username }}!</h1>
+
+        <p>
+            Welcome to your Student Academic Performance Portal.
+        </p>
+
+        <p>
+            You can view your academic details, internal marks
+            and attendance through your student dashboard.
+        </p>
+
+    </div>
+
+    <div class="home-card">
+
+        <h3>My Academic Dashboard</h3>
+
+        <p>
+            View your student ID, Internal 1 marks,
+            Internal 2 marks and attendance percentage.
+        </p>
+
+        <a href="{{ url_for('dashboard') }}" class="home-btn">
+            View My Dashboard
+        </a>
+
+    </div>
+
+
+{% elif role in ["mentor", "faculty"] %}
+
+    <!-- Mentor and Faculty Home Page -->
+
+    <div class="welcome-card">
+
+        <h1>Welcome, {{ username }}!</h1>
+
+        <p>
+            Welcome to the Student Academic Performance
+            Prediction and Early Risk Detection System.
+        </p>
+
+        <p>
+            Monitor student performance and support
+            timely academic intervention.
+        </p>
+
+    </div>
+
+    <!-- Performance Prediction -->
+
+    <div class="home-card">
+
+        <h3>Performance Prediction</h3>
+
+        <p>
+            Predict student academic performance using machine learning.
+        </p>
+
+        <a href="{{ url_for('prediction_page') }}" class="home-btn">
+            Predict Performance
+        </a>
+
+    </div>
+
+    <!-- Analytics Dashboard -->
+
+    <div class="home-card">
+
+        <h3>Analytics Dashboard</h3>
+
+        <p>
+            View academic performance statistics and student risk information.
+        </p>
+
+        <a href="{{ url_for('analytics') }}" class="home-btn">
+            View Analytics
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

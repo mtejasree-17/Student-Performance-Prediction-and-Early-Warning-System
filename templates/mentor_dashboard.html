@@ -1,0 +1,190 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ role|capitalize }} Dashboard
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        color: #263b80;
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        color: #666;
+    }
+
+    .welcome {
+        background-color: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        margin-bottom: 35px;
+    }
+
+    .welcome h2 {
+        color: #263b80;
+        margin-top: 0;
+    }
+
+    .welcome p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background-color: white;
+        flex: 1;
+        min-width: 250px;
+        padding: 35px 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card h3 {
+        color: #263b80;
+        font-size: 21px;
+    }
+
+    .card p {
+        color: #666;
+        line-height: 1.6;
+        min-height: 55px;
+    }
+
+    .btn {
+        display: inline-block;
+        background-color: #263b80;
+        color: white;
+        padding: 13px 24px;
+        text-decoration: none;
+        border-radius: 6px;
+        margin-top: 15px;
+    }
+
+    .btn:hover {
+        background-color: #15956b;
+    }
+
+    .footer {
+        text-align: center;
+        color: #777;
+        margin-top: 45px;
+        padding: 20px;
+    }
+
+    @media screen and (max-width: 768px) {
+        .cards {
+            flex-direction: column;
+        }
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Dashboard Header -->
+
+<div class="dashboard-header">
+
+    <h1>{{ role|capitalize }} Dashboard</h1>
+
+    <p>Student Academic Performance Monitoring System</p>
+
+</div>
+
+
+<!-- Welcome Section -->
+
+<div class="welcome">
+
+    <h2>Welcome, {{ username }}!</h2>
+
+    <p>
+        <strong>Role:</strong> {{ role|capitalize }}
+    </p>
+
+    <p>
+        Monitor student academic performance, predict results
+        and identify students who need academic support.
+    </p>
+
+</div>
+
+
+<!-- Dashboard Cards -->
+
+<div class="cards">
+
+    <!-- Prediction Card -->
+
+    <div class="card">
+
+        <h3>Predict Performance</h3>
+
+        <p>
+            Predict student academic performance using
+            attendance, internal marks and assignment details.
+        </p>
+
+        <a href="{{ url_for('prediction_page') }}" class="btn">
+            Predict Performance
+        </a>
+
+    </div>
+
+
+    <!-- Analytics Card -->
+
+    <div class="card">
+
+        <h3>Analytics Dashboard</h3>
+
+        <p>
+            View student performance statistics,
+            risk analysis and academic reports.
+        </p>
+
+        <a href="{{ url_for('analytics') }}" class="btn">
+            View Analytics
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Footer -->
+
+<div class="footer">
+
+    Student Academic Performance Prediction and Early Risk Detection System
+
+</div>
+
+{% endblock %}

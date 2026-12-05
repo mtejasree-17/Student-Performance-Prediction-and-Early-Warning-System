@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ risk_status }} Students</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f1ff;
+            margin: 0;
+            color: #302747;
+        }
+
+        header {
+            background: #382268;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px #ddd;
+        }
+
+        h2 {
+            color: #542ba0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #eee7fb;
+        }
+
+        .empty {
+            padding: 20px;
+            color: #777;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 18px;
+            background: #5729a6;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>{{ risk_status }} Students</h1>
+        <p>Student Performance Analytics System</p>
+    </header>
+
+    <div class="container">
+        <h2>Student Details</h2>
+
+        <p>Total Students: <strong>{{ students|length }}</strong></p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Registration Number</th>
+                        <th>Risk Status</th>
+                        <th>Predicted Marks</th>
+                        <th>Attendance</th>
+                        <th>Last Checked</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student["student_id"] }}</td>
+                        <td>{{ student["risk_status"] }}</td>
+                        <td>{{ "%.2f"|format(student["predicted_marks"]) }}%</td>
+                        <td>{{ "%.1f"|format(student["attendance"]) }}%</td>
+                        <td>{{ student["updated_at"] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No students currently have this risk status.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/analytics" class="button">Back to Analytics</a>
+    </div>
+</body>
+</html>

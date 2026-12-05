@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        color: #263b80;
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        color: #64748b;
+    }
+
+    .details {
+        display: flex;
+        justify-content: flex-start;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .card {
+        background-color: white;
+        width: 220px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card h3 {
+        color: #263b80;
+        font-size: 17px;
+    }
+
+    .marks {
+        font-size: 28px;
+        font-weight: bold;
+        color: #15956b;
+    }
+
+    .progress-container {
+        width: 100%;
+        height: 15px;
+        background-color: #e0e0e0;
+        border-radius: 10px;
+        margin-top: 15px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 15px;
+        background-color: #15956b;
+        border-radius: 10px;
+    }
+
+    .attendance-text {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    @media screen and (max-width: 768px) {
+        .details {
+            justify-content: center;
+        }
+
+        .card {
+            width: 100%;
+        }
+    }
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <h1>Student Dashboard</h1>
+
+    <p>Welcome, {{ username }}! View your academic details below.</p>
+
+</div>
+
+
+<h2>My Academic Details</h2>
+
+
+<div class="details">
+
+    <!-- Student ID -->
+    <div class="card">
+
+        <h3>Student ID</h3>
+
+        <p class="marks">{{ student_id }}</p>
+
+    </div>
+
+
+    <!-- Internal 1 -->
+    <div class="card">
+
+        <h3>Internal 1</h3>
+
+        <p class="marks">{{ internal1 }}/25</p>
+
+    </div>
+
+
+    <!-- Internal 2 -->
+    <div class="card">
+
+        <h3>Internal 2</h3>
+
+        <p class="marks">{{ internal2 }}/25</p>
+
+    </div>
+
+
+    <!-- Attendance -->
+    <div class="card">
+
+        <h3>Attendance</h3>
+
+        <p class="marks">{{ attendance }}%</p>
+
+        <div class="progress-container">
+
+            <div class="progress-bar"
+                 style="width: {{ attendance }}%;">
+            </div>
+
+        </div>
+
+        <p class="attendance-text">
+            Attendance Percentage
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

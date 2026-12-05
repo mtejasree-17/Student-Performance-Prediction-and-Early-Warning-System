@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Status</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5fa;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #263b80;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .success {
+            color: #15956b;
+        }
+
+        .error {
+            color: #dc3545;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 28px;
+            background-color: #263b80;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .btn:hover {
+            background-color: #15956b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        {% if status == "success" %}
+
+            <div class="icon">✓</div>
+
+            <h1 class="success">Registration Successful!</h1>
+
+            <p>
+                Your account has been created successfully.
+                You can now log in to your account.
+            </p>
+
+            <a href="{{ url_for('login_page') }}" class="btn">
+                Login Now
+            </a>
+
+        {% else %}
+
+            <div class="icon">!</div>
+
+            <h1 class="error">Username Already Exists</h1>
+
+            <p>
+                This username is already registered.
+                Please choose a different username and try again.
+            </p>
+
+            <a href="{{ url_for('home') }}" class="btn">
+                Register Again
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

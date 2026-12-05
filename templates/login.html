@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance System - Login</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #f5f3ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #5b21b6;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .login-section {
+            margin: 40px auto;
+            padding: 25px;
+            width: 400px;
+            max-width: 100%;
+            background-color: white;
+            border: 2px solid #7c3aed;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        table {
+            margin: 20px auto;
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid black;
+            background-color: white;
+        }
+
+        td {
+            border: 2px solid black;
+            padding: 12px;
+        }
+
+        input[type="text"] {
+            padding: 9px;
+            width: 100%;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            padding: 9px 35px 9px 9px;
+            width: 100%;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        .eye-button {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0;
+        }
+
+        input[type="submit"] {
+            background-color: #7c3aed;
+            color: white;
+            border: none;
+            padding: 11px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #5b21b6;
+        }
+
+        a {
+            color: #7c3aed;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .forgot {
+            margin-top: 20px;
+        }
+
+        @media screen and (max-width: 480px) {
+            .login-section {
+                width: 100%;
+                padding: 15px;
+            }
+
+            td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Performance System</h1>
+
+    <div class="login-section">
+
+        <h2>User Login</h2>
+
+        <form action="/login" method="POST">
+
+            <table>
+
+                <tr>
+                    <td>
+                        <label for="username">Username:</label>
+                    </td>
+
+                    <td>
+                        <input
+                            type="text"
+                            name="username"
+                            id="username"
+                            placeholder="Enter Username"
+                            required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="password">Password:</label>
+                    </td>
+
+                    <td>
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                placeholder="Enter Password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="eye-button"
+                                onclick="togglePassword()"
+                                id="eyeButton"
+                                aria-label="Show password">
+                                👁
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <input type="submit" value="Login">
+                    </td>
+                </tr>
+
+            </table>
+
+        </form>
+
+        <p class="forgot">
+            <a href="/forgot-password">Forgot Password?</a>
+        </p>
+
+        <p>Don't have an account?</p>
+
+        <a href="/">Register Here</a>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+
+            var password = document.getElementById("password");
+            var eyeButton = document.getElementById("eyeButton");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                eyeButton.innerHTML = "🙈";
+                eyeButton.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                password.type = "password";
+                eyeButton.innerHTML = "👁";
+                eyeButton.setAttribute("aria-label", "Show password");
+
+            }
+        }
+    </script>
+
+</body>
+</html>

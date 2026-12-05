@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f0ff;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border: 2px solid #7c3aed;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b21b6;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #cfc5e8;
+            border-radius: 6px;
+        }
+
+        input[readonly] {
+            background: #f3f0ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #6d28d9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 12px;
+            color: #5b21b6;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Student Performance Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <label for="student_id">Student Registration Number</label>
+        <input
+            type="text"
+            id="student_id"
+            name="student_id"
+            placeholder="Enter registration number"
+            required
+        >
+
+        <p id="message">Enter a registration number to load student marks.</p>
+
+        <label for="attendance">Attendance (%)</label>
+        <input type="number" id="attendance" name="attendance"
+               min="0" max="100" step="any" readonly required>
+
+        <label for="internal1">Internal 1 (out of 25)</label>
+        <input type="number" id="internal1" name="internal1"
+               min="0" max="25" step="any" readonly required>
+
+        <label for="internal2">Internal 2 (out of 25)</label>
+        <input type="number" id="internal2" name="internal2"
+               min="0" max="25" step="any" readonly required>
+
+        <label for="assignment">Assignment (out of 10)</label>
+        <input type="number" id="assignment" name="assignment"
+               min="0" max="10" step="any" readonly required>
+
+        <button type="submit">Predict Performance</button>
+
+    </form>
+
+    
+</div>
+
+<script>
+    const studentInput = document.getElementById("student_id");
+    const message = document.getElementById("message");
+
+    let searchTimer;
+
+    studentInput.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+
+        // Clear old marks whenever the registration number changes.
+        document.getElementById("attendance").value = "";
+        document.getElementById("internal1").value = "";
+        document.getElementById("internal2").value = "";
+        document.getElementById("assignment").value = "";
+
+        const regNo = this.value.trim();
+
+        if (regNo === "") {
+            message.textContent = "Enter a registration number.";
+            return;
+        }
+
+        message.textContent = "Searching student records...";
+
+        searchTimer = setTimeout(async function () {
+            try {
+                const response = await fetch(
+                    "/student-details?reg_no=" + encodeURIComponent(regNo)
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    message.textContent = data.error || "Student not found.";
+                    return;
+                }
+
+                document.getElementById("attendance").value = data.attendance;
+                document.getElementById("internal1").value = data.internal1;
+                document.getElementById("internal2").value = data.internal2;
+                document.getElementById("assignment").value = data.assignment;
+
+                message.textContent = "Student details loaded successfully!";
+            } catch (error) {
+                message.textContent = "Unable to load student details.";
+            }
+        }, 250);
+    });
+</script>
+
+</body>
+</html>
